@@ -3,71 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ggkevinnnn | 个人主页</title>
+  <title>AndreaKevinGuo</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --surface: #f9fafb;
+      --accent: #111827;
+      --accent-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      flex-direction: column;
+      padding: clamp(24px, 5vw, 48px);
+      -webkit-font-smoothing: antialiased;
     }
-    .card {
-      max-width: 640px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 40px 32px;
-      text-align: center;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-    .avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-    h1 { font-size: 2rem; margin-bottom: 10px; }
-    p { color: #cbd5e1; line-height: 1.7; margin-bottom: 28px; }
-    .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      text-decoration: none;
-      color: #0f172a;
-      background: #38bdf8;
-      padding: 10px 22px;
-      border-radius: 999px;
+
+    .greeting {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      font-family: "Georgia", "Times New Roman", "Songti SC", "STSong", serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
       font-weight: 600;
-      transition: transform 0.2s, opacity 0.2s;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
     }
-    .btn:hover { transform: translateY(-2px); opacity: 0.9; }
-    .btn.secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+
+    .center-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+      gap: 24px;
+    }
+
+    .menu-column {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 270px;
+      gap: 14px;
+    }
+
+    .menu-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+      color: var(--text);
+      border: 1px solid rgba(17, 24, 39, 0.12);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 12px rgba(17, 24, 39, 0.04);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background 0.22s ease,
+                  color 0.22s ease;
+    }
+
+    .menu-btn::after {
+      content: "→";
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+    }
+
+    .menu-btn:hover {
+      border-color: rgba(17, 24, 39, 0.35);
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(17, 24, 39, 0.06), 0 10px 24px rgba(17, 24, 39, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .menu-btn:hover::after {
+      color: var(--text);
+      transform: translateX(3px);
+    }
+
+    .menu-btn:active {
+      transform: translateY(0);
+    }
+
+    .menu-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
+    }
+
+    .menu-btn.active::after {
+      color: rgba(255, 255, 255, 0.85);
+      transform: translateX(3px);
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--surface);
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .panel.visible {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+      background-color: var(--border);
+    }
+
+    .panel-body {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #374151;
+    }
+
+    .panel-body a {
+      color: var(--text);
+      font-weight: 500;
+      text-underline-offset: 3px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar">G</div>
-    <h1>Hi, I'm ggkevinnnn</h1>
-    <p>欢迎来到我的个人主页。这里记录我的技术探索、开源项目与学习笔记。</p>
-    <div class="links">
-      <a class="btn" href="https://github.com/ggkevinnnn" target="_blank">GitHub 主页</a>
-      <a class="btn secondary" href="https://github.com/ggkevinnnn?tab=repositories" target="_blank">我的项目</a>
-    </div>
+  <header class="greeting" aria-label="问候语">
+    <span>Hi</span>
+    <span>Ciao</span>
+    <span>你好！</span>
+  </header>
+
+  <main class="center-stage">
+    <nav class="menu-column" aria-label="主菜单">
+      <button type="button" class="menu-btn" data-section="about">About</button>
+      <button type="button" class="menu-btn" data-section="projects">Projects</button>
+      <button type="button" class="menu-btn" data-section="notes">Notes</button>
+      <button type="button" class="menu-btn" data-section="contact">Contact</button>
+    </nav>
+
+    <section id="info-panel" class="panel" aria-live="polite">
+      <div class="panel-header">
+        <h2 id="panel-title" class="panel-title"></h2>
+        <button type="button" id="close-panel" class="close-btn" aria-label="关闭">&times;</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </section>
   </main>
+
+  <script>
+    const sections = {
+      about: {
+        title: "About",
+        html: "你好，我是 Kevin（AndreaKevinGuo）。这是我的个人主页，目前还在持续完善中。"
+      },
+      projects: {
+        title: "Projects",
+        html: "这里将用于展示我的开源项目与小工具，欢迎先访问我的 <a href=\"https://github.com/AndreaKevinGuo?tab=repositories\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 仓库列表</a>。"
+      },
+      notes: {
+        title: "Notes",
+        html: "这里会陆续整理一些技术探索、学习记录与日常随笔。"
+      },
+      contact: {
+        title: "Contact",
+        html: "你可以通过 <a href=\"https://github.com/AndreaKevinGuo\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub (@AndreaKevinGuo)</a> 与我联系。"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".menu-btn[data-section]");
+    const panel = document.getElementById("info-panel");
+    const panelTitle = document.getElementById("panel-title");
+    const panelBody = document.getElementById("panel-body");
+    const closeBtn = document.getElementById("close-panel");
+    let activeKey = null;
+
+    function closePanel() {
+      activeKey = null;
+      panel.classList.remove("visible");
+      buttons.forEach((btn) => btn.classList.remove("active"));
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-section");
+        if (activeKey === key) {
+          closePanel();
+          return;
+        }
+        const data = sections[key];
+        if (!data) return;
+        activeKey = key;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        panelTitle.textContent = data.title;
+        panelBody.innerHTML = data.html;
+        panel.classList.add("visible");
+      });
+    });
+
+    closeBtn.addEventListener("click", closePanel);
+  </script>
 </body>
 </html>
