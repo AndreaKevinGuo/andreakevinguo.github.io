@@ -1,18 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>AndreaKevinGuo</title>
   <style>
     :root {
       --bg: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --surface: #f9fafb;
-      --accent: #111827;
-      --accent-text: #ffffff;
+      --ink: #141414;
+      --ink-secondary: #595959;
+      --ink-muted: #8c8c8c;
+      --line: #eaeaea;
+      --line-strong: #141414;
+      --press-ink: rgba(20, 20, 20, 0.62);
+      --press-shadow: 0 -1px 1px rgba(0, 0, 0, 0.34), 0 1px 1px rgba(255, 255, 255, 0.96), 0 0 4px rgba(0, 0, 0, 0.12);
+      --press-shadow-sm: 0 -1px 1px rgba(0, 0, 0, 0.24), 0 1px 1px rgba(255, 255, 255, 0.92);
+      --toast-bg: #141414;
+      --toast-ink: #ffffff;
+      --serif: "Georgia", "Times New Roman", "Songti SC", "STSong", "Noto Serif SC", serif;
+      --sans: "Helvetica Neue", "Hiragino Sans", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111111;
+      --ink: #f0f0f0;
+      --ink-secondary: #a3a3a3;
+      --ink-muted: #737373;
+      --line: #262626;
+      --line-strong: #f0f0f0;
+      --press-ink: rgba(240, 240, 240, 0.62);
+      --press-shadow: 0 -1px 1px rgba(0, 0, 0, 0.8), 0 1px 1px rgba(255, 255, 255, 0.14), 0 0 4px rgba(0, 0, 0, 0.45);
+      --press-shadow-sm: 0 -1px 1px rgba(0, 0, 0, 0.7), 0 1px 1px rgba(255, 255, 255, 0.12);
+      --toast-bg: #f0f0f0;
+      --toast-ink: #111111;
     }
 
     * {
@@ -21,164 +43,268 @@
       padding: 0;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       background-color: var(--bg);
-      color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: clamp(24px, 5vw, 48px);
+      padding: clamp(24px, 4.5vw, 48px);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+      letter-spacing: 0.005em;
+      transition: background-color 0.24s ease, color 0.24s ease;
     }
 
-    .greeting {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-      font-family: "Georgia", "Times New Roman", "Songti SC", "STSong", serif;
-      font-style: italic;
-      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-      font-weight: 600;
-      line-height: 1.28;
-      letter-spacing: -0.01em;
+    .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
-    .center-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+    /* Theme & Language Dropdowns (unified minimal editorial style) */
+    .theme-menu {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .theme-trigger {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 40px 0;
-      gap: 24px;
-    }
-
-    .menu-column {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      max-width: 270px;
-      gap: 14px;
-    }
-
-    .menu-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 14px 22px;
-      background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-      color: var(--text);
-      border: 1px solid rgba(17, 24, 39, 0.12);
-      border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 12px rgba(17, 24, 39, 0.04);
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      text-decoration: none;
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      color: var(--ink);
+      border: none;
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.22s ease,
-                  background 0.22s ease,
-                  color 0.22s ease;
+      opacity: 0.85;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
-    .menu-btn::after {
-      content: "→";
-      font-size: 0.9rem;
-      color: var(--muted);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
-    }
-
-    .menu-btn:hover {
-      border-color: rgba(17, 24, 39, 0.35);
-      background: #ffffff;
-      box-shadow: 0 4px 10px rgba(17, 24, 39, 0.06), 0 10px 24px rgba(17, 24, 39, 0.07);
-      transform: translateY(-2px);
-    }
-
-    .menu-btn:hover::after {
-      color: var(--text);
-      transform: translateX(3px);
-    }
-
-    .menu-btn:active {
-      transform: translateY(0);
-    }
-
-    .menu-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
-    }
-
-    .menu-btn.active::after {
-      color: rgba(255, 255, 255, 0.85);
-      transform: translateX(3px);
-    }
-
-    .panel {
-      width: 100%;
-      max-width: 420px;
-      padding: 20px 22px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background-color: var(--surface);
-      display: none;
-      animation: fadeIn 0.18s ease;
-    }
-
-    .panel.visible {
-      display: block;
-    }
-
-    .panel-header {
-      display: flex;
+    .theme-icon {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+      justify-content: center;
+      line-height: 0;
     }
 
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 600;
+    .theme-trigger svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .close-btn {
+    .theme-trigger:hover,
+    .theme-menu.open .theme-trigger {
+      opacity: 1;
+      transform: scale(0.94);
+    }
+
+    .theme-trigger:active {
+      opacity: 0.6;
+      transform: scale(0.88) translateY(1px);
+    }
+
+    .theme-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 118px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 14px;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      z-index: 50;
+    }
+
+    .theme-menu.open .theme-dropdown {
+      display: flex;
+      animation: dropIn 0.15s ease;
+    }
+
+    .theme-option {
+      position: relative;
+      display: inline-block;
+      padding: 4px 0;
       background: transparent;
       border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-align: left;
+      white-space: nowrap;
       cursor: pointer;
-      padding: 2px 6px;
+      transition: color 0.16s ease;
+    }
+
+    .theme-option::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-option:hover,
+    .theme-option.active {
+      color: var(--ink);
+    }
+
+    .theme-option:hover::after,
+    .theme-option.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Language Dropdown (icon-only trigger aligned identically with theme trigger) */
+    .lang-menu {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .lang-trigger svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .lang-trigger:hover,
+    .lang-menu.open .lang-trigger {
+      opacity: 1;
+      transform: scale(0.94);
+    }
+
+    .lang-trigger:active {
+      opacity: 0.6;
+      transform: scale(0.88) translateY(1px);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 112px;
+      background: var(--bg);
+      border: 1px solid var(--line);
       border-radius: 6px;
-      line-height: 1;
+      padding: 8px 14px;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      z-index: 50;
     }
 
-    .close-btn:hover {
-      color: var(--text);
-      background-color: var(--border);
+    .lang-menu.open .lang-dropdown {
+      display: flex;
+      animation: dropIn 0.15s ease;
     }
 
-    .panel-body {
-      font-size: 0.92rem;
-      line-height: 1.65;
-      color: #374151;
+    @keyframes dropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .panel-body a {
-      color: var(--text);
-      font-weight: 500;
-      text-underline-offset: 3px;
+    .lang-option {
+      position: relative;
+      display: inline-block;
+      padding: 4px 0;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.16s ease;
     }
 
-    @keyframes fadeIn {
+    .lang-option::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1px;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lang-option:hover,
+    .lang-option.active {
+      color: var(--ink);
+    }
+
+    .lang-option:hover::after,
+    .lang-option.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      width: 100%;
+      animation: viewFadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes viewFadeIn {
       from {
         opacity: 0;
         transform: translateY(4px);
@@ -188,83 +314,1461 @@
         transform: translateY(0);
       }
     }
+
+    /* Home View */
+    .home-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .greeting {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      user-select: none;
+    }
+
+    .center-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 84px;
+    }
+
+    .menu-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(20px, 3vh, 28px);
+    }
+
+    /* Homepage Center Buttons: larger regular serif italic, borderless, left-to-right underline on hover, debossed inset on press */
+    .menu-btn {
+      position: relative;
+      display: inline-block;
+      padding: 4px 4px 8px;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      box-shadow: none;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.85rem, 3.4vw, 2.45rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.14s ease,
+                  text-shadow 0.14s ease;
+    }
+
+    .menu-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+    }
+
+    .menu-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    .menu-btn:active {
+      color: var(--press-ink);
+      text-shadow: var(--press-shadow);
+      transform: scale(0.93) translateY(1px);
+    }
+
+    .menu-btn:active::after {
+      opacity: 0.5;
+    }
+
+    /* Subpage Header: minimal full-width, icon-only Home on left, Language on right */
+    .subpage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      width: 100%;
+    }
+
+    .home-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.16s ease, transform 0.16s ease, filter 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .home-icon-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .home-icon-btn:hover {
+      opacity: 1;
+      transform: scale(0.94);
+    }
+
+    .home-icon-btn:active {
+      opacity: 0.6;
+      transform: scale(0.88) translateY(1px);
+    }
+
+    .subpage-main {
+      width: 100%;
+      padding: clamp(36px, 5.5vw, 64px) 0 48px;
+      flex: 1;
+    }
+
+    .page-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: clamp(32px, 4.5vw, 48px);
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
+
+    /* Unified quiet text links/actions with left-to-right underline & pressed deboss */
+    .text-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 0 4px;
+      background: transparent;
+      color: var(--ink);
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.14s ease, transform 0.14s ease, text-shadow 0.14s ease;
+    }
+
+    .text-action::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .text-action:hover::after {
+      transform: scaleX(1);
+    }
+
+    .text-action:active {
+      color: var(--press-ink);
+      text-shadow: var(--press-shadow-sm);
+      transform: scale(0.94) translateY(1px);
+    }
+
+    /* Filter Tabs */
+    .filter-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .filter-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+
+    .filter-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--ink);
+    }
+
+    .filter-btn:hover::after,
+    .filter-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Architectural Full-Width Index Rows (Projects & Notes) */
+    .index-list {
+      width: 100%;
+      border-top: 1px solid var(--line);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1.6fr) auto;
+      align-items: baseline;
+      gap: 16px 32px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .index-title-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .index-title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .index-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .index-desc {
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .index-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Clickable Note Rows */
+    .note-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1.1fr) minmax(0, 1.6fr) 24px;
+      align-items: baseline;
+      gap: 12px 32px;
+      width: 100%;
+      padding: 24px 0;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      font-family: var(--sans);
+      cursor: pointer;
+    }
+
+    .note-row-title-wrap {
+      display: inline-block;
+    }
+
+    .note-row-title {
+      position: relative;
+      display: inline-block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+      padding-bottom: 2px;
+    }
+
+    .note-row-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .note-row:hover .note-row-title::after {
+      transform: scaleX(1);
+    }
+
+    .note-row:hover .note-row-arrow {
+      color: var(--ink);
+      transform: translateX(3px);
+    }
+
+    .note-row:active .note-row-title {
+      color: var(--press-ink);
+      transform: scale(0.97);
+    }
+
+    .note-row-date {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .note-row-excerpt {
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+    }
+
+    .note-row-arrow {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      text-align: right;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    /* Note Reader */
+    .note-reader {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .note-reader-meta {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    .note-reader-title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 26px;
+    }
+
+    .note-reader-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.85;
+    }
+
+    /* About Layout (Full-width editorial split) */
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 88px);
+      border-top: 1px solid var(--line);
+      padding-top: 34px;
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      line-height: 1.85;
+    }
+
+    .about-facts {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-row:first-child {
+      padding-top: 2px;
+    }
+
+    .fact-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fact-value {
+      font-size: 0.92rem;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Contact Layout (Full-width clean directory) */
+    .contact-list {
+      width: 100%;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px 32px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-value-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-value {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .contact-note {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      padding: 7px 15px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .index-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .index-actions {
+        justify-content: flex-start;
+        margin-top: 4px;
+      }
+      .note-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .note-row-arrow {
+        display: none;
+      }
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+      .contact-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="greeting" aria-label="问候语">
-    <span>Hi</span>
-    <span>Ciao</span>
-    <span>你好！</span>
-  </header>
-
-  <main class="center-stage">
-    <nav class="menu-column" aria-label="主菜单">
-      <button type="button" class="menu-btn" data-section="about">About</button>
-      <button type="button" class="menu-btn" data-section="projects">Projects</button>
-      <button type="button" class="menu-btn" data-section="notes">Notes</button>
-      <button type="button" class="menu-btn" data-section="contact">Contact</button>
-    </nav>
-
-    <section id="info-panel" class="panel" aria-live="polite">
-      <div class="panel-header">
-        <h2 id="panel-title" class="panel-title"></h2>
-        <button type="button" id="close-panel" class="close-btn" aria-label="关闭">&times;</button>
+  <!-- HOME VIEW -->
+  <div id="view-home" class="view active">
+    <header class="home-header">
+      <div class="greeting" aria-label="Greeting">
+        <span>Hi</span>
+        <span>Ciao</span>
+        <span>你好！</span>
       </div>
-      <div id="panel-body" class="panel-body"></div>
-    </section>
-  </main>
+
+      <div class="header-controls">
+        <div class="theme-menu" data-theme-menu>
+          <button type="button" class="theme-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Theme" title="Theme">
+            <span class="theme-icon" data-theme-icon></span>
+          </button>
+          <div class="theme-dropdown" role="listbox" aria-label="Theme options">
+            <button type="button" class="theme-option" role="option" data-theme-choice="light" data-i18n="ui.themeLight">Light</button>
+            <button type="button" class="theme-option" role="option" data-theme-choice="dark" data-i18n="ui.themeDark">Dark</button>
+            <button type="button" class="theme-option" role="option" data-theme-choice="system" data-i18n="ui.themeSystem">System</button>
+          </div>
+        </div>
+
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <path d="M3.5 12h17"></path>
+              <path d="M12 3.5a12.5 12.5 0 0 1 0 17"></path>
+              <path d="M12 3.5a12.5 12.5 0 0 0 0 17"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Language options">
+            <button type="button" class="lang-option" role="option" data-lang="zh">中文</button>
+            <button type="button" class="lang-option" role="option" data-lang="en">English</button>
+            <button type="button" class="lang-option" role="option" data-lang="it">Italiano</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="center-stage">
+      <nav class="menu-column" aria-label="Main menu">
+        <button type="button" class="menu-btn" data-route="projects" data-i18n="nav.projects">Projects</button>
+        <button type="button" class="menu-btn" data-route="notes" data-i18n="nav.notes">Notes</button>
+        <button type="button" class="menu-btn" data-route="about" data-i18n="nav.about">About</button>
+        <button type="button" class="menu-btn" data-route="contact" data-i18n="nav.contact">Contact</button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- SUBPAGE VIEW -->
+  <div id="view-page" class="view">
+    <header class="subpage-header">
+      <button type="button" id="back-home-btn" class="home-icon-btn" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+      </button>
+
+      <div class="header-controls">
+        <div class="theme-menu" data-theme-menu>
+          <button type="button" class="theme-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Theme" title="Theme">
+            <span class="theme-icon" data-theme-icon></span>
+          </button>
+          <div class="theme-dropdown" role="listbox" aria-label="Theme options">
+            <button type="button" class="theme-option" role="option" data-theme-choice="light" data-i18n="ui.themeLight">Light</button>
+            <button type="button" class="theme-option" role="option" data-theme-choice="dark" data-i18n="ui.themeDark">Dark</button>
+            <button type="button" class="theme-option" role="option" data-theme-choice="system" data-i18n="ui.themeSystem">System</button>
+          </div>
+        </div>
+
+        <div class="lang-menu" data-lang-menu>
+          <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <path d="M3.5 12h17"></path>
+              <path d="M12 3.5a12.5 12.5 0 0 1 0 17"></path>
+              <path d="M12 3.5a12.5 12.5 0 0 0 0 17"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Language options">
+            <button type="button" class="lang-option" role="option" data-lang="zh">中文</button>
+            <button type="button" class="lang-option" role="option" data-lang="en">English</button>
+            <button type="button" class="lang-option" role="option" data-lang="it">Italiano</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="subpage-content" class="subpage-main"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const sections = {
-      about: {
-        title: "About",
-        html: "你好，我是 Kevin（AndreaKevinGuo）。这是我的个人主页，目前还在持续完善中。"
+    const translations = {
+      en: {
+        htmlLang: "en",
+        docTitle: "AndreaKevinGuo",
+        nav: {
+          projects: "Projects",
+          notes: "Notes",
+          about: "About",
+          contact: "Contact"
+        },
+        ui: {
+          language: "English",
+          themeAria: "Theme",
+          themeLight: "Light",
+          themeDark: "Dark",
+          themeSystem: "System",
+          homeAria: "Back to home",
+          backNotes: "All Notes",
+          viewRepo: "GitHub ↗",
+          visitSite: "Visit ↗",
+          copyLink: "Copy",
+          copied: "Copied",
+          all: "All",
+          web: "Web",
+          tools: "Tools"
+        },
+        projects: {
+          title: "Projects",
+          subtitle: "Personal sites, small utilities, and public repositories.",
+          items: [
+            {
+              num: "01",
+              category: "web",
+              categoryLabel: "Web",
+              title: "andreakevinguo.github.io",
+              desc: "This personal website. Built as a single static HTML file on GitHub Pages with Chinese, English, and Italian support.",
+              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
+              liveUrl: "https://andreakevinguo.github.io/"
+            },
+            {
+              num: "02",
+              category: "tools",
+              categoryLabel: "Tools",
+              title: "GitHub Archive",
+              desc: "Public repositories, small scripts, and ongoing experiments under @AndreaKevinGuo.",
+              repoUrl: "https://github.com/AndreaKevinGuo?tab=repositories",
+              liveUrl: null
+            },
+            {
+              num: "03",
+              category: "web",
+              categoryLabel: "Web",
+              title: "In Progress",
+              desc: "New projects will be listed here once ready.",
+              repoUrl: null,
+              liveUrl: null
+            }
+          ]
+        },
+        notes: {
+          title: "Notes",
+          subtitle: "Short memos and writing collected over time.",
+          items: [
+            {
+              id: "first-note",
+              date: "2026-11-27",
+              title: "Keeping things simple",
+              excerpt: "On starting a personal site with a white page and only what is needed.",
+              body: [
+                "A personal site works best when it stays out of the way. A white page, clear type, and four straightforward links are enough to begin.",
+                "Instead of adding decorative layers, keeping borders minimal and interactions quiet makes the page easier to read and easier to maintain."
+              ]
+            },
+            {
+              id: "three-languages",
+              date: "2026-11-27",
+              title: "Hi, Ciao, 你好",
+              excerpt: "Why the site opens with three greetings and switches between three languages.",
+              body: [
+                "The three lines in the top-left corner stay the same regardless of the selected language, while everything else adapts to Chinese, English, or Italian.",
+                "Because the entire site lives in a single static file on GitHub Pages, updating or adding new notes takes only a moment."
+              ]
+            }
+          ]
+        },
+        about: {
+          title: "About",
+          subtitle: "Kevin · @AndreaKevinGuo",
+          paragraphs: [
+            "Hi, I'm Kevin. This is my personal homepage—a simple index for projects, notes, and ways to get in touch.",
+            "I prefer clean layouts, understated typography, and lightweight tools that stay fast and easy to maintain."
+          ],
+          facts: [
+            { label: "Name", value: "Kevin" },
+            { label: "GitHub", value: "@AndreaKevinGuo" },
+            { label: "Languages", value: "中文 / English / Italiano" },
+            { label: "Site", value: "andreakevinguo.github.io" }
+          ]
+        },
+        contact: {
+          title: "Contact",
+          subtitle: "Direct links to find or reach me.",
+          rows: [
+            {
+              label: "GitHub",
+              value: "github.com/AndreaKevinGuo",
+              note: "Repositories and profile",
+              url: "https://github.com/AndreaKevinGuo",
+              actionLabel: "GitHub ↗"
+            },
+            {
+              label: "Website",
+              value: "andreakevinguo.github.io",
+              note: "Personal homepage",
+              url: "https://andreakevinguo.github.io/",
+              actionLabel: "Visit ↗"
+            }
+          ]
+        }
       },
-      projects: {
-        title: "Projects",
-        html: "这里将用于展示我的开源项目与小工具，欢迎先访问我的 <a href=\"https://github.com/AndreaKevinGuo?tab=repositories\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 仓库列表</a>。"
+      zh: {
+        htmlLang: "zh-CN",
+        docTitle: "AndreaKevinGuo",
+        nav: {
+          projects: "项目",
+          notes: "笔记",
+          about: "关于",
+          contact: "联系"
+        },
+        ui: {
+          language: "中文",
+          themeAria: "主题外观",
+          themeLight: "浅色",
+          themeDark: "深色",
+          themeSystem: "跟随系统",
+          homeAria: "返回主页",
+          backNotes: "全部笔记",
+          viewRepo: "仓库 ↗",
+          visitSite: "访问 ↗",
+          copyLink: "复制",
+          copied: "已复制",
+          all: "全部",
+          web: "网页",
+          tools: "工具"
+        },
+        projects: {
+          title: "项目",
+          subtitle: "个人网站、小工具与公开仓库索引。",
+          items: [
+            {
+              num: "01",
+              category: "web",
+              categoryLabel: "网页",
+              title: "andreakevinguo.github.io",
+              desc: "本个人主页。单文件静态页面，托管在 GitHub Pages，支持中文、英文与意大利语切换。",
+              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
+              liveUrl: "https://andreakevinguo.github.io/"
+            },
+            {
+              num: "02",
+              category: "tools",
+              categoryLabel: "工具",
+              title: "GitHub 仓库列表",
+              desc: "@AndreaKevinGuo 下的公开代码仓库、脚本与日常实验。",
+              repoUrl: "https://github.com/AndreaKevinGuo?tab=repositories",
+              liveUrl: null
+            },
+            {
+              num: "03",
+              category: "web",
+              categoryLabel: "网页",
+              title: "筹备中",
+              desc: "后续完成的新项目会陆续整理到这里。",
+              repoUrl: null,
+              liveUrl: null
+            }
+          ]
+        },
+        notes: {
+          title: "笔记",
+          subtitle: "平时随手写下的短文与备忘。",
+          items: [
+            {
+              id: "first-note",
+              date: "2026-11-27",
+              title: "保持简单",
+              excerpt: "从一张白纸和四个入口开始，搭建自己的个人主页。",
+              body: [
+                "个人网站不需要过多装饰。一张干净的白底页面、清晰的排版和四个直接的入口，就已经足够好用。",
+                "去掉多余的边框、让交互保持克制，既方便阅读，也让后续维护变得轻松。"
+              ]
+            },
+            {
+              id: "three-languages",
+              date: "2026-11-27",
+              title: "Hi, Ciao, 你好",
+              excerpt: "为什么保留三行问候，同时支持中、英、意三种语言。",
+              body: [
+                "无论切换到哪种语言，主页左上角的三行问候始终保留，其余所有文字则随之切换为中文、英文或意大利语。",
+                "整个站点保存在单个静态文件中，托管在 GitHub Pages 上，随时可以继续补充新的内容。"
+              ]
+            }
+          ]
+        },
+        about: {
+          title: "关于",
+          subtitle: "Kevin · @AndreaKevinGuo",
+          paragraphs: [
+            "你好，我是 Kevin。这里是我的个人主页，用来集中放一些项目、笔记和联系方式。",
+            "平时更喜欢简洁克制的排版和轻量直接的工具，让内容本身保持清晰。"
+          ],
+          facts: [
+            { label: "称呼", value: "Kevin" },
+            { label: "GitHub", value: "@AndreaKevinGuo" },
+            { label: "语言", value: "中文 / English / Italiano" },
+            { label: "网站", value: "andreakevinguo.github.io" }
+          ]
+        },
+        contact: {
+          title: "联系",
+          subtitle: "可以通过以下链接找到我。",
+          rows: [
+            {
+              label: "GitHub",
+              value: "github.com/AndreaKevinGuo",
+              note: "个人主页与代码仓库",
+              url: "https://github.com/AndreaKevinGuo",
+              actionLabel: "前往 ↗"
+            },
+            {
+              label: "网站",
+              value: "andreakevinguo.github.io",
+              note: "个人网站地址",
+              url: "https://andreakevinguo.github.io/",
+              actionLabel: "访问 ↗"
+            }
+          ]
+        }
       },
-      notes: {
-        title: "Notes",
-        html: "这里会陆续整理一些技术探索、学习记录与日常随笔。"
-      },
-      contact: {
-        title: "Contact",
-        html: "你可以通过 <a href=\"https://github.com/AndreaKevinGuo\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub (@AndreaKevinGuo)</a> 与我联系。"
+      it: {
+        htmlLang: "it",
+        docTitle: "AndreaKevinGuo",
+        nav: {
+          projects: "Progetti",
+          notes: "Note",
+          about: "Chi sono",
+          contact: "Contatti"
+        },
+        ui: {
+          language: "Italiano",
+          themeAria: "Tema",
+          themeLight: "Chiaro",
+          themeDark: "Scuro",
+          themeSystem: "Sistema",
+          homeAria: "Torna alla home",
+          backNotes: "Tutte le note",
+          viewRepo: "GitHub ↗",
+          visitSite: "Apri ↗",
+          copyLink: "Copia",
+          copied: "Copiato",
+          all: "Tutti",
+          web: "Web",
+          tools: "Strumenti"
+        },
+        projects: {
+          title: "Progetti",
+          subtitle: "Siti personali, piccoli strumenti e repository pubblici.",
+          items: [
+            {
+              num: "01",
+              category: "web",
+              categoryLabel: "Web",
+              title: "andreakevinguo.github.io",
+              desc: "Questo sito personale. Un singolo file statico su GitHub Pages con supporto per cinese, inglese e italiano.",
+              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
+              liveUrl: "https://andreakevinguo.github.io/"
+            },
+            {
+              num: "02",
+              category: "tools",
+              categoryLabel: "Strumenti",
+              title: "Archivio GitHub",
+              desc: "Repository pubblici, script ed esperimenti su @AndreaKevinGuo.",
+              repoUrl: "https://github.com/AndreaKevinGuo?tab=repositories",
+              liveUrl: null
+            },
+            {
+              num: "03",
+              category: "web",
+              categoryLabel: "Web",
+              title: "In lavorazione",
+              desc: "I prossimi progetti verranno aggiunti qui appena pronti.",
+              repoUrl: null,
+              liveUrl: null
+            }
+          ]
+        },
+        notes: {
+          title: "Note",
+          subtitle: "Brevi appunti e riflessioni raccolte nel tempo.",
+          items: [
+            {
+              id: "first-note",
+              date: "2026-11-27",
+              title: "Tenere tutto essenziale",
+              excerpt: "Partire da una pagina bianca e solo ciò che serve davvero.",
+              body: [
+                "Un sito personale funziona meglio quando resta silenzioso. Una pagina bianca, caratteri puliti e quattro sezioni dirette bastano per iniziare.",
+                "Eliminare cornici superflue e mantenere interazioni discrete rende la lettura più comoda e la manutenzione immediata."
+              ]
+            },
+            {
+              id: "three-languages",
+              date: "2026-11-27",
+              title: "Hi, Ciao, 你好",
+              excerpt: "Perché il sito si apre con tre saluti e cambia lingua in un clic.",
+              body: [
+                "Le tre righe in alto a sinistra restano sempre invariate, mentre tutto il resto si adatta automaticamente al cinese, all'inglese o all'italiano.",
+                "Essendo un singolo file statico su GitHub Pages, aggiungere nuove note richiede solo un attimo."
+              ]
+            }
+          ]
+        },
+        about: {
+          title: "Chi sono",
+          subtitle: "Kevin · @AndreaKevinGuo",
+          paragraphs: [
+            "Ciao, sono Kevin. Questa è la mia pagina personale: un indice semplice per raccogliere progetti, note e contatti.",
+            "Preferisco layout puliti, tipografia sobria e strumenti leggeri, veloci e facili da aggiornare."
+          ],
+          facts: [
+            { label: "Nome", value: "Kevin" },
+            { label: "GitHub", value: "@AndreaKevinGuo" },
+            { label: "Lingue", value: "中文 / English / Italiano" },
+            { label: "Sito", value: "andreakevinguo.github.io" }
+          ]
+        },
+        contact: {
+          title: "Contatti",
+          subtitle: "Collegamenti diretti per trovarmi.",
+          rows: [
+            {
+              label: "GitHub",
+              value: "github.com/AndreaKevinGuo",
+              note: "Profilo e repository",
+              url: "https://github.com/AndreaKevinGuo",
+              actionLabel: "GitHub ↗"
+            },
+            {
+              label: "Sito Web",
+              value: "andreakevinguo.github.io",
+              note: "Pagina personale",
+              url: "https://andreakevinguo.github.io/",
+              actionLabel: "Apri ↗"
+            }
+          ]
+        }
       }
     };
 
-    const buttons = document.querySelectorAll(".menu-btn[data-section]");
-    const panel = document.getElementById("info-panel");
-    const panelTitle = document.getElementById("panel-title");
-    const panelBody = document.getElementById("panel-body");
-    const closeBtn = document.getElementById("close-panel");
-    let activeKey = null;
+    const VALID_ROUTES = ["home", "projects", "notes", "about", "contact"];
+    const VALID_THEMES = ["light", "dark", "system"];
+    const THEME_ICONS = {
+      light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.93 19.07l1.41-1.41"></path><path d="M17.66 6.34l1.41-1.41"></path></svg>',
+      dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+      system: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"></path></svg>'
+    };
 
-    function closePanel() {
-      activeKey = null;
-      panel.classList.remove("visible");
-      buttons.forEach((btn) => btn.classList.remove("active"));
+    let state = {
+      lang: "en",
+      theme: "system",
+      route: "home",
+      projectFilter: "all",
+      activeNoteId: null
+    };
+
+    try {
+      const savedLang = localStorage.getItem("akg_lang");
+      if (savedLang && translations[savedLang]) {
+        state.lang = savedLang;
+      }
+      const savedTheme = localStorage.getItem("akg_theme");
+      if (savedTheme && VALID_THEMES.includes(savedTheme)) {
+        state.theme = savedTheme;
+      }
+    } catch (e) {
+      // Ignore storage access errors
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-section");
-        if (activeKey === key) {
-          closePanel();
+    const viewHome = document.getElementById("view-home");
+    const viewPage = document.getElementById("view-page");
+    const subpageContent = document.getElementById("subpage-content");
+    const backHomeBtn = document.getElementById("back-home-btn");
+    const toastEl = document.getElementById("toast");
+    const langMenus = document.querySelectorAll("[data-lang-menu]");
+    const themeMenus = document.querySelectorAll("[data-theme-menu]");
+    const systemDarkQuery = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : null;
+    let toastTimer = null;
+
+    function t() {
+      return translations[state.lang] || translations.en;
+    }
+
+    function getSystemTheme() {
+      if (systemDarkQuery && systemDarkQuery.matches) return "dark";
+      return "light";
+    }
+
+    function applyTheme() {
+      const resolved = state.theme === "system" ? getSystemTheme() : state.theme;
+      document.documentElement.setAttribute("data-theme", resolved);
+      document.documentElement.style.colorScheme = resolved;
+
+      document.querySelectorAll("[data-theme-icon]").forEach((el) => {
+        el.innerHTML = THEME_ICONS[state.theme] || THEME_ICONS.system;
+      });
+
+      document.querySelectorAll(".theme-option").forEach((opt) => {
+        const isActive = opt.getAttribute("data-theme-choice") === state.theme;
+        opt.classList.toggle("active", isActive);
+        opt.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
+
+    function setTheme(theme) {
+      if (!VALID_THEMES.includes(theme)) return;
+      state.theme = theme;
+      try {
+        localStorage.setItem("akg_theme", theme);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      closeAllMenus();
+      applyTheme();
+    }
+
+    function closeAllMenus() {
+      langMenus.forEach((menu) => {
+        menu.classList.remove("open");
+        const trigger = menu.querySelector(".lang-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+      themeMenus.forEach((menu) => {
+        menu.classList.remove("open");
+        const trigger = menu.querySelector(".theme-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1800);
+    }
+
+    function copyText(text) {
+      const msg = t().ui.copied;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (e) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      state.lang = lang;
+      try {
+        localStorage.setItem("akg_lang", lang);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      closeAllMenus();
+      render();
+    }
+
+    function navigate(route, updateHash = true) {
+      const target = VALID_ROUTES.includes(route) ? route : "home";
+      state.route = target;
+      if (target !== "notes") {
+        state.activeNoteId = null;
+      }
+      closeAllMenus();
+      if (updateHash) {
+        const nextHash = target === "home" ? "#/" : `#/${target}`;
+        if (window.location.hash !== nextHash) {
+          window.location.hash = nextHash;
+        }
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderStaticTranslations() {
+      const dict = t();
+      document.documentElement.lang = dict.htmlLang;
+      document.title = dict.docTitle;
+      backHomeBtn.setAttribute("aria-label", dict.ui.homeAria);
+      backHomeBtn.setAttribute("title", dict.ui.homeAria);
+      document.querySelectorAll(".theme-trigger").forEach((btn) => {
+        btn.setAttribute("aria-label", dict.ui.themeAria);
+        btn.setAttribute("title", dict.ui.themeAria);
+      });
+      document.querySelectorAll(".lang-trigger").forEach((btn) => {
+        btn.setAttribute("aria-label", dict.ui.language);
+        btn.setAttribute("title", dict.ui.language);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const keys = el.getAttribute("data-i18n").split(".");
+        let val = dict;
+        for (const k of keys) {
+          val = val ? val[k] : "";
+        }
+        if (typeof val === "string") {
+          el.textContent = val;
+        }
+      });
+
+      document.querySelectorAll(".lang-option").forEach((opt) => {
+        const isActive = opt.getAttribute("data-lang") === state.lang;
+        opt.classList.toggle("active", isActive);
+        opt.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
+
+    function renderProjectsPage() {
+      const dict = t();
+      const filtered = state.projectFilter === "all"
+        ? dict.projects.items
+        : dict.projects.items.filter((item) => item.category === state.projectFilter);
+
+      const rowsHtml = filtered.map((item) => {
+        const links = [];
+        if (item.liveUrl) {
+          links.push(`<a class="text-action" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">${dict.ui.visitSite}</a>`);
+        }
+        if (item.repoUrl) {
+          links.push(`<a class="text-action" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">${dict.ui.viewRepo}</a>`);
+        }
+        return `
+          <article class="index-row">
+            <span class="index-num">${item.num}</span>
+            <div class="index-title-col">
+              <h2 class="index-title">${item.title}</h2>
+              <span class="index-tag">${item.categoryLabel}</span>
+            </div>
+            <p class="index-desc">${item.desc}</p>
+            <div class="index-actions">${links.join("")}</div>
+          </article>
+        `;
+      }).join("");
+
+      subpageContent.innerHTML = `
+        <div class="page-intro">
+          <div>
+            <h1 class="page-title">${dict.projects.title}</h1>
+            <p class="page-subtitle">${dict.projects.subtitle}</p>
+          </div>
+          <div class="filter-row" role="group">
+            <button type="button" class="filter-btn ${state.projectFilter === "all" ? "active" : ""}" data-filter="all">${dict.ui.all}</button>
+            <button type="button" class="filter-btn ${state.projectFilter === "web" ? "active" : ""}" data-filter="web">${dict.ui.web}</button>
+            <button type="button" class="filter-btn ${state.projectFilter === "tools" ? "active" : ""}" data-filter="tools">${dict.ui.tools}</button>
+          </div>
+        </div>
+        <div class="index-list">${rowsHtml}</div>
+      `;
+
+      subpageContent.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.projectFilter = btn.getAttribute("data-filter");
+          renderProjectsPage();
+        });
+      });
+    }
+
+    function renderNotesPage() {
+      const dict = t();
+      if (state.activeNoteId) {
+        const note = dict.notes.items.find((n) => n.id === state.activeNoteId);
+        if (note) {
+          subpageContent.innerHTML = `
+            <article class="note-reader">
+              <button type="button" id="back-notes-btn" class="text-action">← ${dict.ui.backNotes}</button>
+              <div class="note-reader-meta">${note.date}</div>
+              <h1 class="note-reader-title">${note.title}</h1>
+              <div class="note-reader-body">
+                ${note.body.map((p) => `<p>${p}</p>`).join("")}
+              </div>
+            </article>
+          `;
+          document.getElementById("back-notes-btn").addEventListener("click", () => {
+            state.activeNoteId = null;
+            renderNotesPage();
+          });
           return;
         }
-        const data = sections[key];
-        if (!data) return;
-        activeKey = key;
-        buttons.forEach((b) => b.classList.toggle("active", b === btn));
-        panelTitle.textContent = data.title;
-        panelBody.innerHTML = data.html;
-        panel.classList.add("visible");
+      }
+
+      const listHtml = dict.notes.items.map((note) => `
+        <button type="button" class="note-row" data-note-id="${note.id}">
+          <span class="note-row-date">${note.date}</span>
+          <span class="note-row-title-wrap"><span class="note-row-title">${note.title}</span></span>
+          <span class="note-row-excerpt">${note.excerpt}</span>
+          <span class="note-row-arrow">→</span>
+        </button>
+      `).join("");
+
+      subpageContent.innerHTML = `
+        <div class="page-intro">
+          <div>
+            <h1 class="page-title">${dict.notes.title}</h1>
+            <p class="page-subtitle">${dict.notes.subtitle}</p>
+          </div>
+        </div>
+        <div class="index-list">${listHtml}</div>
+      `;
+
+      subpageContent.querySelectorAll(".note-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          state.activeNoteId = row.getAttribute("data-note-id");
+          renderNotesPage();
+        });
+      });
+    }
+
+    function renderAboutPage() {
+      const dict = t();
+      const paragraphsHtml = dict.about.paragraphs.map((p) => `<p>${p}</p>`).join("");
+      const factsHtml = dict.about.facts.map((f) => `
+        <div class="fact-row">
+          <span class="fact-label">${f.label}</span>
+          <span class="fact-value">${f.value}</span>
+        </div>
+      `).join("");
+
+      subpageContent.innerHTML = `
+        <div class="page-intro">
+          <div>
+            <h1 class="page-title">${dict.about.title}</h1>
+            <p class="page-subtitle">${dict.about.subtitle}</p>
+          </div>
+        </div>
+        <div class="about-layout">
+          <div class="about-prose">${paragraphsHtml}</div>
+          <div class="about-facts">${factsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      const dict = t();
+      const rowsHtml = dict.contact.rows.map((r) => `
+        <div class="contact-row">
+          <span class="contact-label">${r.label}</span>
+          <div class="contact-value-wrap">
+            <span class="contact-value">${r.value}</span>
+            <span class="contact-note">${r.note}</span>
+          </div>
+          <div class="index-actions">
+            <a class="text-action" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.actionLabel}</a>
+            <button type="button" class="text-action" data-copy="${r.url}">${dict.ui.copyLink}</button>
+          </div>
+        </div>
+      `).join("");
+
+      subpageContent.innerHTML = `
+        <div class="page-intro">
+          <div>
+            <h1 class="page-title">${dict.contact.title}</h1>
+            <p class="page-subtitle">${dict.contact.subtitle}</p>
+          </div>
+        </div>
+        <div class="contact-list">${rowsHtml}</div>
+      `;
+
+      subpageContent.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy"));
+        });
+      });
+    }
+
+    function render() {
+      renderStaticTranslations();
+
+      if (state.route === "home") {
+        viewHome.classList.add("active");
+        viewPage.classList.remove("active");
+      } else {
+        viewHome.classList.remove("active");
+        viewPage.classList.add("active");
+        if (state.route === "projects") renderProjectsPage();
+        else if (state.route === "notes") renderNotesPage();
+        else if (state.route === "about") renderAboutPage();
+        else if (state.route === "contact") renderContactPage();
+      }
+    }
+
+    // Language dropdown events
+    langMenus.forEach((menu) => {
+      const trigger = menu.querySelector(".lang-trigger");
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !menu.classList.contains("open");
+        closeAllMenus();
+        if (willOpen) {
+          menu.classList.add("open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      menu.querySelectorAll(".lang-option").forEach((opt) => {
+        opt.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setLanguage(opt.getAttribute("data-lang"));
+        });
       });
     });
 
-    closeBtn.addEventListener("click", closePanel);
+    document.addEventListener("click", () => {
+      closeAllMenus();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllMenus();
+    });
+
+    // Navigation events
+    document.querySelectorAll("[data-route]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigate(btn.getAttribute("data-route"));
+      });
+    });
+
+    backHomeBtn.addEventListener("click", () => {
+      navigate("home");
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashRoute = window.location.hash.replace(/^#\/?/, "");
+      navigate(hashRoute || "home", false);
+    });
+
+    // Theme dropdown events
+    themeMenus.forEach((menu) => {
+      const trigger = menu.querySelector(".theme-trigger");
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !menu.classList.contains("open");
+        closeAllMenus();
+        if (willOpen) {
+          menu.classList.add("open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      menu.querySelectorAll(".theme-option").forEach((opt) => {
+        opt.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setTheme(opt.getAttribute("data-theme-choice"));
+        });
+      });
+    });
+
+    // Follow OS theme changes across macOS, Windows, iOS, Android, Linux
+    if (systemDarkQuery) {
+      const handleSystemThemeChange = () => {
+        if (state.theme === "system") {
+          applyTheme();
+        }
+      };
+      if (typeof systemDarkQuery.addEventListener === "function") {
+        systemDarkQuery.addEventListener("change", handleSystemThemeChange);
+      } else if (typeof systemDarkQuery.addListener === "function") {
+        systemDarkQuery.addListener(handleSystemThemeChange);
+      }
+    }
+
+    // Initial theme & route
+    applyTheme();
+    const initialRoute = window.location.hash.replace(/^#\/?/, "");
+    navigate(VALID_ROUTES.includes(initialRoute) ? initialRoute : "home", false);
   </script>
 </body>
 </html>
