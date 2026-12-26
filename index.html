@@ -573,7 +573,7 @@
 
     .index-row {
       display: grid;
-      grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1.6fr) auto;
+      grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.7fr) minmax(168px, auto);
       align-items: baseline;
       gap: 16px 32px;
       padding: 26px 0;
@@ -779,7 +779,34 @@
       text-align: right;
     }
 
-    /* Contact Layout (Full-width clean directory) */
+    /* Contact Section (Merged inside About & Contact) */
+    .contact-section {
+      margin-top: clamp(48px, 7vw, 76px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
     .contact-list {
       width: 100%;
       border-top: 1px solid var(--line);
@@ -913,8 +940,7 @@
       <nav class="menu-column" aria-label="Main menu">
         <button type="button" class="menu-btn" data-route="projects" data-i18n="nav.projects">Projects</button>
         <button type="button" class="menu-btn" data-route="notes" data-i18n="nav.notes">Notes</button>
-        <button type="button" class="menu-btn" data-route="about" data-i18n="nav.about">About</button>
-        <button type="button" class="menu-btn" data-route="contact" data-i18n="nav.contact">Contact</button>
+        <button type="button" class="menu-btn" data-route="about" data-i18n="nav.about">About &amp; Contact</button>
       </nav>
     </main>
   </div>
@@ -972,8 +998,7 @@
         nav: {
           projects: "Projects",
           notes: "Notes",
-          about: "About",
-          contact: "Contact"
+          about: "About & Contact"
         },
         ui: {
           language: "English",
@@ -984,43 +1009,77 @@
           homeAria: "Back to home",
           backNotes: "All Notes",
           viewRepo: "GitHub ↗",
+          viewReleases: "Releases ↗",
           visitSite: "Visit ↗",
           copyLink: "Copy",
           copied: "Copied",
           all: "All",
-          web: "Web",
-          tools: "Tools"
+          apps: "Apps",
+          web: "Web"
         },
         projects: {
           title: "Projects",
-          subtitle: "Personal sites, small utilities, and public repositories.",
+          subtitle: "Desktop apps, browser extensions, and public repositories.",
           items: [
             {
               num: "01",
-              category: "web",
-              categoryLabel: "Web",
-              title: "andreakevinguo.github.io",
-              desc: "This personal website. Built as a single static HTML file on GitHub Pages with Chinese, English, and Italian support.",
-              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
-              liveUrl: "https://andreakevinguo.github.io/"
+              category: "apps",
+              categoryLabel: "macOS · Swift",
+              title: "LaunchNow",
+              desc: "Alternative macOS Launchpad app with Tahoe windowed and Classic fullscreen modes, folder management, real-time search, keyboard navigation, and trackpad gestures.",
+              repoUrl: "https://github.com/AndreaKevinGuo/LaunchNow",
+              releaseUrl: "https://github.com/AndreaKevinGuo/LaunchNow/releases",
+              liveUrl: null
             },
             {
               num: "02",
-              category: "tools",
-              categoryLabel: "Tools",
-              title: "GitHub Archive",
-              desc: "Public repositories, small scripts, and ongoing experiments under @AndreaKevinGuo.",
-              repoUrl: "https://github.com/AndreaKevinGuo?tab=repositories",
+              category: "apps",
+              categoryLabel: "Windows",
+              title: "LaunchNow-for-Windows",
+              desc: "Windows version of LaunchNow—bringing a macOS Launchpad-style application organizer and quick launcher to Windows.",
+              repoUrl: "https://github.com/AndreaKevinGuo/LaunchNow-for-Windows",
+              releaseUrl: null,
               liveUrl: null
             },
             {
               num: "03",
               category: "web",
-              categoryLabel: "Web",
-              title: "In Progress",
-              desc: "New projects will be listed here once ready.",
-              repoUrl: null,
+              categoryLabel: "Chrome · JavaScript",
+              title: "BookmarkStart-Chrome",
+              desc: "Minimal, macOS Safari-inspired Chrome New Tab extension that turns bookmarks into a frosted-glass grid with 2×2 folder previews, native drag-and-drop, and scroll-to-reveal search.",
+              repoUrl: "https://github.com/AndreaKevinGuo/BookmarkStart-Chrome",
+              releaseUrl: null,
               liveUrl: null
+            },
+            {
+              num: "04",
+              category: "apps",
+              categoryLabel: "macOS · Swift",
+              title: "Filer",
+              desc: "Native macOS SwiftUI file backup utility supporting mirror and incremental backup tasks, file comparison, snapshot restoration, and SQLite/xxHash-backed indexing.",
+              repoUrl: "https://github.com/AndreaKevinGuo/Filer",
+              releaseUrl: null,
+              liveUrl: null
+            },
+            {
+              num: "05",
+              category: "apps",
+              categoryLabel: "macOS",
+              title: "Launchpad-Saver",
+              desc: "macOS utility to back up and restore Launchpad icon layouts at any time, and toggle Launchpad on macOS Tahoe Beta.",
+              repoUrl: "https://github.com/AndreaKevinGuo/Launchpad-Saver",
+              releaseUrl: "https://github.com/AndreaKevinGuo/Launchpad-Saver/releases",
+              liveUrl: null
+            },
+            {
+              num: "06",
+              category: "web",
+              categoryLabel: "Web · HTML",
+              title: "andreakevinguo.github.io",
+              desc: "This personal website. Built as a single static HTML file on GitHub Pages with Chinese, English, and Italian support.",
+              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
+              releaseUrl: null,
+              liveUrl: "https://andreakevinguo.github.io/"
             }
           ]
         },
@@ -1051,7 +1110,7 @@
           ]
         },
         about: {
-          title: "About",
+          title: "About & Contact",
           subtitle: "Kevin · @AndreaKevinGuo",
           paragraphs: [
             "Hi, I'm Kevin. This is my personal homepage—a simple index for projects, notes, and ways to get in touch.",
@@ -1091,8 +1150,7 @@
         nav: {
           projects: "项目",
           notes: "笔记",
-          about: "关于",
-          contact: "联系"
+          about: "关于与联系"
         },
         ui: {
           language: "中文",
@@ -1103,43 +1161,77 @@
           homeAria: "返回主页",
           backNotes: "全部笔记",
           viewRepo: "仓库 ↗",
+          viewReleases: "下载 ↗",
           visitSite: "访问 ↗",
           copyLink: "复制",
           copied: "已复制",
           all: "全部",
-          web: "网页",
-          tools: "工具"
+          apps: "应用",
+          web: "网页"
         },
         projects: {
           title: "项目",
-          subtitle: "个人网站、小工具与公开仓库索引。",
+          subtitle: "桌面应用、浏览器扩展与公开代码仓库。",
           items: [
             {
               num: "01",
-              category: "web",
-              categoryLabel: "网页",
-              title: "andreakevinguo.github.io",
-              desc: "本个人主页。单文件静态页面，托管在 GitHub Pages，支持中文、英文与意大利语切换。",
-              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
-              liveUrl: "https://andreakevinguo.github.io/"
+              category: "apps",
+              categoryLabel: "macOS · Swift",
+              title: "LaunchNow",
+              desc: "面向 macOS Sequoia / Tahoe 及更高版本的替代 Launchpad 应用，支持 Tahoe 窗口与经典全屏双模式、文件夹管理、实时搜索、键盘导航与触控板手势。",
+              repoUrl: "https://github.com/AndreaKevinGuo/LaunchNow",
+              releaseUrl: "https://github.com/AndreaKevinGuo/LaunchNow/releases",
+              liveUrl: null
             },
             {
               num: "02",
-              category: "tools",
-              categoryLabel: "工具",
-              title: "GitHub 仓库列表",
-              desc: "@AndreaKevinGuo 下的公开代码仓库、脚本与日常实验。",
-              repoUrl: "https://github.com/AndreaKevinGuo?tab=repositories",
+              category: "apps",
+              categoryLabel: "Windows",
+              title: "LaunchNow-for-Windows",
+              desc: "LaunchNow 的 Windows 版本，为 Windows 带来类 macOS Launchpad 风格的应用整理与快速启动体验。",
+              repoUrl: "https://github.com/AndreaKevinGuo/LaunchNow-for-Windows",
+              releaseUrl: null,
               liveUrl: null
             },
             {
               num: "03",
               category: "web",
-              categoryLabel: "网页",
-              title: "筹备中",
-              desc: "后续完成的新项目会陆续整理到这里。",
-              repoUrl: null,
+              categoryLabel: "Chrome · JavaScript",
+              title: "BookmarkStart-Chrome",
+              desc: "模仿 macOS Safari 风格的极简 Chrome 新标签页扩展，以毛玻璃网格展示全部书签，支持四宫格文件夹预览、原生拖拽同步、自定义壁纸与下滑联动搜索。",
+              repoUrl: "https://github.com/AndreaKevinGuo/BookmarkStart-Chrome",
+              releaseUrl: null,
               liveUrl: null
+            },
+            {
+              num: "04",
+              category: "apps",
+              categoryLabel: "macOS · Swift",
+              title: "Filer",
+              desc: "基于 SwiftUI 开发的 macOS 原生文件备份工具，支持镜像与增量备份任务、差异对比、历史快照恢复，以及基于 SQLite 与 xxHash 的索引校验。",
+              repoUrl: "https://github.com/AndreaKevinGuo/Filer",
+              releaseUrl: null,
+              liveUrl: null
+            },
+            {
+              num: "05",
+              category: "apps",
+              categoryLabel: "macOS",
+              title: "Launchpad-Saver",
+              desc: "用于随时备份与恢复 macOS Launchpad 图标布局的小工具，同时支持在 macOS Tahoe Beta 中开启或关闭 Launchpad。",
+              repoUrl: "https://github.com/AndreaKevinGuo/Launchpad-Saver",
+              releaseUrl: "https://github.com/AndreaKevinGuo/Launchpad-Saver/releases",
+              liveUrl: null
+            },
+            {
+              num: "06",
+              category: "web",
+              categoryLabel: "Web · HTML",
+              title: "andreakevinguo.github.io",
+              desc: "本个人主页。单文件静态页面，托管在 GitHub Pages，支持中文、英文与意大利语切换。",
+              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
+              releaseUrl: null,
+              liveUrl: "https://andreakevinguo.github.io/"
             }
           ]
         },
@@ -1170,7 +1262,7 @@
           ]
         },
         about: {
-          title: "关于",
+          title: "关于与联系",
           subtitle: "Kevin · @AndreaKevinGuo",
           paragraphs: [
             "你好，我是 Kevin。这里是我的个人主页，用来集中放一些项目、笔记和联系方式。",
@@ -1210,8 +1302,7 @@
         nav: {
           projects: "Progetti",
           notes: "Note",
-          about: "Chi sono",
-          contact: "Contatti"
+          about: "Chi sono & Contatti"
         },
         ui: {
           language: "Italiano",
@@ -1222,43 +1313,77 @@
           homeAria: "Torna alla home",
           backNotes: "Tutte le note",
           viewRepo: "GitHub ↗",
+          viewReleases: "Release ↗",
           visitSite: "Apri ↗",
           copyLink: "Copia",
           copied: "Copiato",
           all: "Tutti",
-          web: "Web",
-          tools: "Strumenti"
+          apps: "App",
+          web: "Web"
         },
         projects: {
           title: "Progetti",
-          subtitle: "Siti personali, piccoli strumenti e repository pubblici.",
+          subtitle: "App desktop, estensioni per browser e repository pubblici.",
           items: [
             {
               num: "01",
-              category: "web",
-              categoryLabel: "Web",
-              title: "andreakevinguo.github.io",
-              desc: "Questo sito personale. Un singolo file statico su GitHub Pages con supporto per cinese, inglese e italiano.",
-              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
-              liveUrl: "https://andreakevinguo.github.io/"
+              category: "apps",
+              categoryLabel: "macOS · Swift",
+              title: "LaunchNow",
+              desc: "Applicazione Launchpad alternativa per macOS con modalità finestra Tahoe e schermo intero classica, gestione cartelle, ricerca in tempo reale, navigazione da tastiera e gesture trackpad.",
+              repoUrl: "https://github.com/AndreaKevinGuo/LaunchNow",
+              releaseUrl: "https://github.com/AndreaKevinGuo/LaunchNow/releases",
+              liveUrl: null
             },
             {
               num: "02",
-              category: "tools",
-              categoryLabel: "Strumenti",
-              title: "Archivio GitHub",
-              desc: "Repository pubblici, script ed esperimenti su @AndreaKevinGuo.",
-              repoUrl: "https://github.com/AndreaKevinGuo?tab=repositories",
+              category: "apps",
+              categoryLabel: "Windows",
+              title: "LaunchNow-for-Windows",
+              desc: "Versione Windows di LaunchNow: porta su Windows un launcher e organizzatore di applicazioni in stile macOS Launchpad.",
+              repoUrl: "https://github.com/AndreaKevinGuo/LaunchNow-for-Windows",
+              releaseUrl: null,
               liveUrl: null
             },
             {
               num: "03",
               category: "web",
-              categoryLabel: "Web",
-              title: "In lavorazione",
-              desc: "I prossimi progetti verranno aggiunti qui appena pronti.",
-              repoUrl: null,
+              categoryLabel: "Chrome · JavaScript",
+              title: "BookmarkStart-Chrome",
+              desc: "Estensione Chrome minimalista ispirata a macOS Safari che trasforma i segnalibri in una griglia effetto vetro satinato con anteprime cartelle 2×2, drag-and-drop nativo e ricerca a scorrimento.",
+              repoUrl: "https://github.com/AndreaKevinGuo/BookmarkStart-Chrome",
+              releaseUrl: null,
               liveUrl: null
+            },
+            {
+              num: "04",
+              category: "apps",
+              categoryLabel: "macOS · Swift",
+              title: "Filer",
+              desc: "Utility nativa per macOS in SwiftUI per il backup dei file, con supporto per attività mirror e incrementali, confronto differenze, ripristino da snapshot e indicizzazione SQLite/xxHash.",
+              repoUrl: "https://github.com/AndreaKevinGuo/Filer",
+              releaseUrl: null,
+              liveUrl: null
+            },
+            {
+              num: "05",
+              category: "apps",
+              categoryLabel: "macOS",
+              title: "Launchpad-Saver",
+              desc: "Utility per macOS per salvare e ripristinare in qualsiasi momento il layout del Launchpad e attivarlo o disattivarlo su macOS Tahoe Beta.",
+              repoUrl: "https://github.com/AndreaKevinGuo/Launchpad-Saver",
+              releaseUrl: "https://github.com/AndreaKevinGuo/Launchpad-Saver/releases",
+              liveUrl: null
+            },
+            {
+              num: "06",
+              category: "web",
+              categoryLabel: "Web · HTML",
+              title: "andreakevinguo.github.io",
+              desc: "Questo sito personale. Un singolo file statico su GitHub Pages con supporto per cinese, inglese e italiano.",
+              repoUrl: "https://github.com/AndreaKevinGuo/andreakevinguo.github.io",
+              releaseUrl: null,
+              liveUrl: "https://andreakevinguo.github.io/"
             }
           ]
         },
@@ -1289,7 +1414,7 @@
           ]
         },
         about: {
-          title: "Chi sono",
+          title: "Chi sono & Contatti",
           subtitle: "Kevin · @AndreaKevinGuo",
           paragraphs: [
             "Ciao, sono Kevin. Questa è la mia pagina personale: un indice semplice per raccogliere progetti, note e contatti.",
@@ -1325,7 +1450,7 @@
       }
     };
 
-    const VALID_ROUTES = ["home", "projects", "notes", "about", "contact"];
+    const VALID_ROUTES = ["home", "projects", "notes", "about"];
     const VALID_THEMES = ["light", "dark", "system"];
     const THEME_ICONS = {
       light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.93 19.07l1.41-1.41"></path><path d="M17.66 6.34l1.41-1.41"></path></svg>',
@@ -1462,8 +1587,13 @@
       render();
     }
 
+    function normalizeRoute(route) {
+      if (route === "contact") return "about";
+      return VALID_ROUTES.includes(route) ? route : "home";
+    }
+
     function navigate(route, updateHash = true) {
-      const target = VALID_ROUTES.includes(route) ? route : "home";
+      const target = normalizeRoute(route);
       state.route = target;
       if (target !== "notes") {
         state.activeNoteId = null;
@@ -1523,6 +1653,9 @@
         if (item.liveUrl) {
           links.push(`<a class="text-action" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">${dict.ui.visitSite}</a>`);
         }
+        if (item.releaseUrl) {
+          links.push(`<a class="text-action" href="${item.releaseUrl}" target="_blank" rel="noopener noreferrer">${dict.ui.viewReleases}</a>`);
+        }
         if (item.repoUrl) {
           links.push(`<a class="text-action" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">${dict.ui.viewRepo}</a>`);
         }
@@ -1547,8 +1680,8 @@
           </div>
           <div class="filter-row" role="group">
             <button type="button" class="filter-btn ${state.projectFilter === "all" ? "active" : ""}" data-filter="all">${dict.ui.all}</button>
+            <button type="button" class="filter-btn ${state.projectFilter === "apps" ? "active" : ""}" data-filter="apps">${dict.ui.apps}</button>
             <button type="button" class="filter-btn ${state.projectFilter === "web" ? "active" : ""}" data-filter="web">${dict.ui.web}</button>
-            <button type="button" class="filter-btn ${state.projectFilter === "tools" ? "active" : ""}" data-filter="tools">${dict.ui.tools}</button>
           </div>
         </div>
         <div class="index-list">${rowsHtml}</div>
@@ -1621,23 +1754,6 @@
           <span class="fact-value">${f.value}</span>
         </div>
       `).join("");
-
-      subpageContent.innerHTML = `
-        <div class="page-intro">
-          <div>
-            <h1 class="page-title">${dict.about.title}</h1>
-            <p class="page-subtitle">${dict.about.subtitle}</p>
-          </div>
-        </div>
-        <div class="about-layout">
-          <div class="about-prose">${paragraphsHtml}</div>
-          <div class="about-facts">${factsHtml}</div>
-        </div>
-      `;
-    }
-
-    function renderContactPage() {
-      const dict = t();
       const rowsHtml = dict.contact.rows.map((r) => `
         <div class="contact-row">
           <span class="contact-label">${r.label}</span>
@@ -1655,11 +1771,21 @@
       subpageContent.innerHTML = `
         <div class="page-intro">
           <div>
-            <h1 class="page-title">${dict.contact.title}</h1>
-            <p class="page-subtitle">${dict.contact.subtitle}</p>
+            <h1 class="page-title">${dict.about.title}</h1>
+            <p class="page-subtitle">${dict.about.subtitle}</p>
           </div>
         </div>
-        <div class="contact-list">${rowsHtml}</div>
+        <div class="about-layout">
+          <div class="about-prose">${paragraphsHtml}</div>
+          <div class="about-facts">${factsHtml}</div>
+        </div>
+        <section class="contact-section" aria-label="${dict.contact.title}">
+          <div class="section-head">
+            <h2 class="section-title">${dict.contact.title}</h2>
+            <p class="section-subtitle">${dict.contact.subtitle}</p>
+          </div>
+          <div class="contact-list">${rowsHtml}</div>
+        </section>
       `;
 
       subpageContent.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -1681,7 +1807,6 @@
         if (state.route === "projects") renderProjectsPage();
         else if (state.route === "notes") renderNotesPage();
         else if (state.route === "about") renderAboutPage();
-        else if (state.route === "contact") renderContactPage();
       }
     }
 
@@ -1768,7 +1893,7 @@
     // Initial theme & route
     applyTheme();
     const initialRoute = window.location.hash.replace(/^#\/?/, "");
-    navigate(VALID_ROUTES.includes(initialRoute) ? initialRoute : "home", false);
+    navigate(normalizeRoute(initialRoute), false);
   </script>
 </body>
 </html>
